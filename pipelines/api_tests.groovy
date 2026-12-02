@@ -3,7 +3,7 @@ timeout(120) {
    node("ansible") {
      currentBuild.description = "Running api-tests on Jenkins"
 
-     def params = readYaml text: env.YAML_CONFIG ?: [:] //считываем YAML-параметры
+     //def params = readYaml text: env.YAML_CONFIG ?: [:] //считываем YAML-параметры
 
      try {
          stage("Checkout") {
@@ -19,7 +19,7 @@ timeout(120) {
          cleanWs(deleteDirs: true)
      }
 
-     dir("${params.PROFILE}") {
+     dir("api") { //${params.PROFILE}
          try {
              stage("Checkout") {
                  checkout scm  //стягиваем проект
@@ -30,8 +30,8 @@ timeout(120) {
                  ansiblePlaybook playbook: "playbook.yml", //плейбука, которая запускает тесты (и разворачивает инфраструктуру?)
                  //        installation: "Ansible",
                          extraVars: [
-                                 branch : "${env.REFSPEC}", //передаем BRANCH в плейбуку ветку, из которой запускаем
-                                 profile: "${params.PROFILE}" //передаем в плейбуку, какие именно тесты запускаем (ui/api/appium)
+                                 branch : "main", //передаем BRANCH в плейбуку ветку, из которой запускаем = ${env.REFSPEC}
+                                 profile: "api" //передаем в плейбуку, какие именно тесты запускаем (ui/api/appium) = ${params.PROFILE}
                          ]
                  //sh "docker run --rm tests_api:1.0"
                  //sh "docker run --rm api_tests:1.1"
