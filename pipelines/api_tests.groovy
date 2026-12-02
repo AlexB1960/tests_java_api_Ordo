@@ -1,7 +1,7 @@
 
 timeout(120) {
    node("ansible") {
-     currentBuild.description = "Running api-tests on Jenkins"
+     currentBuild.description = "Running Java api-tests on Jenkins"
 
      //def params = readYaml text: env.YAML_CONFIG ?: [:] //считываем YAML-параметры
 
@@ -22,7 +22,7 @@ timeout(120) {
      dir("api") { //${params.PROFILE}
          try {
              stage("Checkout") {
-                 checkout scm  //стягиваем проект
+                 //checkout scm  //стягиваем проект
              }
              stage("Running api-tests") {
                  //sh "pwd"
