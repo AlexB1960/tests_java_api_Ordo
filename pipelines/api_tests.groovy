@@ -22,7 +22,7 @@ timeout(120) {
      dir("api") { //${params.PROFILE}
          try {
              stage("Checkout") {
-                 //checkout scm  //стягиваем проект
+                 checkout scm  //стягиваем проект
              }
              stage("Running api-tests") {
                  //sh "pwd"
