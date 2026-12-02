@@ -1,0 +1,10 @@
+.allure/
+target/
+.idea/
+*.iml
+*.log
+
+image.groovy
+runner.groovy
+pipeline.groovy
+playbook_old.yml

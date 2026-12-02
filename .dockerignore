@@ -1,0 +1,10 @@
+target/
+.idea/
+*.iml
+*.log
+*.tar
+#src/main/resources/
+
+#*.groovy
+#*.yml
+wiremock/

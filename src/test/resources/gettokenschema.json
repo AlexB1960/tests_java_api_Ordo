@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "Schema for login/refresh tokens",
+  "type": "object",
+  "properties": {
+    "message": {
+      "type": ["string", "null"]
+    },
+    "status": {
+      "type": "string"
+    },
+    "payload": {
+      "type": ["object", "null"],
+      "properties": {
+        "accessToken": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "value"
+          ]
+        },
+        "refreshToken": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "value"
+          ]
+        }
+      },
+      "required": [
+        "accessToken",
+        "refreshToken"
+      ]
+    }
+  },
+  "required": [
+    "message",
+    "status",
+    "payload"
+  ]
+}

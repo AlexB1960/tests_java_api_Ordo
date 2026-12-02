@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Schema for one gotten/created/updated/deleted user",
+  "type": "object",
+  "properties": {
+    "message": {
+      "type": ["string", "null"]
+    },
+    "status": {
+      "type": "string"
+    },
+    "payload": {
+      "type": ["object", "null"],
+      "properties": {
+        "user": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "login": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string"
+            },
+            "fio": {
+              "type": "object",
+              "properties": {
+                "firstName": {
+                  "type": "string"
+                },
+                "lastName": {
+                  "type": "string"
+                },
+                "middleName": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "firstName",
+                "lastName",
+                "middleName"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "login",
+            "email",
+            "fio"
+          ]
+        }
+      },
+      "required": [
+        "user"
+      ]
+    }
+  },
+  "required": [
+    "message",
+    "status",
+    "payload"
+  ]
+}
