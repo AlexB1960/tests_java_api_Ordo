@@ -188,7 +188,8 @@ public class AuthRenewTokensTest {
 
     //создание тестового пользователя
     UserRootDto testUser = usersServices.addNewUser(testUserData, 201);
-    //usersServices.saveUser(testUser.getPayload().getUser().getId());
+    //включить пользователя в стек на удаление
+    usersServices.saveUser(testUser.getPayload().getUser().getId());
 
     //изменение в БД статуса тестового пользователя на ACTIVE
     usersServices.changeUserStatusById(testUser.getPayload().getUser().getId(), "ACTIVE");
@@ -214,6 +215,9 @@ public class AuthRenewTokensTest {
       Assertions.assertEquals("UNAUTHORIZED", renewResponse.getStatus()); });
     Allure.step("Проверка message=Invalid refresh token", () -> {
       Assertions.assertEquals("Invalid refresh token", renewResponse.getMessage()); });
+
+    //исключить пользователя из стека на удаление
+    usersServices.getUser();
   }
 
   /*Негативный тест получения кода 403 при обновлении пары токенов (user is INACTIVE)*/

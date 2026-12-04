@@ -1,7 +1,7 @@
 
 timeout(120) {
    node("ansible") {
-     currentBuild.description = "Running Java api-tests on Jenkins"
+     currentBuild.description = "Java api-tests OrdoCRM(Users_Services)"
 
      //def params = readYaml text: env.YAML_CONFIG ?: [:] //считываем YAML-параметры
 
@@ -50,16 +50,12 @@ timeout(120) {
              }
              stage("Send notification") { //отправка сообщения на Mattermost
                  def summary = junit testResults: "**/surefire-reports/*.xml" //забрали общую статистику, из которой далее составили части сообщения
-                 String message = """Test Summary
-                                        |JOB: ${env.JOB_NAME}
+                 def statusIcon = (summary.failCount == 0) ? '✅ SUCCESS (ТЕСТЫ ПРОШЛИ)' : '❌ FAILURE (ТЕСТЫ УПАЛИ)'
+                 String message = """JAVA Test Summary
+                                        |JOB: $statusIcon - ${env.JOB_NAME}
                                         |${currentBuild.description}
-                                        |
-                                        |Total: ${summary.totalCount}
-                                        |Passed: ${summary.passCount}
-                                        |Failed: ${summary.failCount}
-                                        |Skipped: ${summary.skipCount}
-                                        |
-                                        |See [full report](${env.BUILD_URL}allure) for details."""
+                                        |Статистика: Total=${summary.totalCount} Passed=${summary.passCount} Failed=${summary.failCount} Skipped=${summary.skipCount}
+                                        |Можно открыть по ссылке [allure-отчет](${env.BUILD_URL}allure)."""
                          .stripMargin()
                  withCredentials([ //из Jenkins Credentials
                                    string(credentialsId: "mattermost-webhook", variable: "WEBHOOK"), //какую переменную записать в строку, т.е. WEBHOOK=адрес из МАТТЕРМОСТа
