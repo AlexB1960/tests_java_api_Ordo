@@ -51,23 +51,23 @@ timeout(120) {
              stage("Send notification") { //отправка сообщения на Mattermost
                  def summary = junit testResults: "**/surefire-reports/*.xml" //забрали общую статистику, из которой далее составили части сообщения
                  def statusIcon = (summary.failCount == 0) ? '✅ SUCCESS (ТЕСТЫ ПРОШЛИ)' : '❌ FAILURE (ТЕСТЫ УПАЛИ)'
-                 String message = """JAVA Test Summary
-                                        |JOB: $statusIcon - ${env.JOB_NAME}
-                                        |${currentBuild.description}
-                                        |Статистика: Total=${summary.totalCount} Passed=${summary.passCount} Failed=${summary.failCount} Skipped=${summary.skipCount}
-                                        |Можно открыть по ссылке [allure-отчет](${env.BUILD_URL}allure)."""
+                 String message = """Test Summary - ${currentBuild.description}
+                                        |**$statusIcon - ${env.JOB_NAME}**
+                                        |📊 Статистика: Тесты=${summary.totalCount} Прошли=${summary.passCount} Упали=${summary.failCount} Пропущены=${summary.skipCount}
+                                        |📦 Можно открыть по ссылке [Allure-отчет](${env.BUILD_URL}allure)."""
                          .stripMargin()
                  withCredentials([ //из Jenkins Credentials
                                    string(credentialsId: "mattermost-webhook", variable: "WEBHOOK"), //какую переменную записать в строку, т.е. WEBHOOK=адрес из МАТТЕРМОСТа
                                    string(credentialsId: "mattermost-users-to-notify", variable: "USERS") //для имен пользователей
                  ]) {
-                     env.USERS.tokenize(",").each { username ->  //разбиваем список пользователей через запятую и отправляем каждому наше сообщение
+                     //env.USERS.tokenize(",").each { username ->  //разбиваем список пользователей через запятую и отправляем каждому наше сообщение
                          httpRequest consoleLogResponseBody: true, //в консоль запишем ответ, успешно или неуспешно отправилось сообщение
                                  contentType: "APPLICATION_JSON",
                                  httpMode: "POST",
-                                 requestBody:"{\"text\":\"$message\",\"channel\":\"$username\",\"username\":\"Jenkins\"}",
+                                 //requestBody:"{\"text\":\"$message\",\"channel\":\"$username\",\"username\":\"Jenkins\"}",
+                                 requestBody:"{\"text\":\"$message\",,\"username\":\"Jenkins\"}",
                                  url: "${env.WEBHOOK}" //куда отправляем сообщение
-                     }
+                     //}
 
                  }
              }
