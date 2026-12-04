@@ -17,6 +17,11 @@
         path: "{{ pwd_result.stdout }}/surefire-reports"
         state: directory
 
+    # ВАЖНО: auto_remove: true заставляет Docker удалить контейнер сразу после завершения тестов.
+    # Из-за этого Ansible не успевает прочитать финальный статус и выдаёт ошибку:
+    # "Cannot retrieve result as auto_remove is enabled".
+    # Это ожидаемое поведение: тесты успевают записать отчёты в bind-папки, а контейнер исчезает.
+    # ignore_errors: true здесь нужен, чтобы пайплайн не падал из-за этой технической ошибки.
     - name: Run tests (Do not mind ERROR-Cannot retrieve result as auto_remove is enabled)
       ignore_errors: true
       community.docker.docker_container:
