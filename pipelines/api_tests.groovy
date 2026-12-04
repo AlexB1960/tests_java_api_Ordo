@@ -65,7 +65,7 @@ timeout(120) {
                                  contentType: "APPLICATION_JSON",
                                  httpMode: "POST",
                                  //requestBody:"{\"text\":\"$message\",\"channel\":\"$username\",\"username\":\"Jenkins\"}",
-                                 requestBody:"{\"text\":\"$message\",,\"username\":\"Jenkins\"}",
+                                 requestBody:"{\"text\":\"$message\",\"username\":\"Jenkins\"}",
                                  url: "${env.WEBHOOK}" //куда отправляем сообщение
                      //}
 
