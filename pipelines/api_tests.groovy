@@ -8,18 +8,20 @@ timeout(120) {
             }
 
             stage("Build and Clean Docker Image") {
-                docker.withRegistry("http://localhost:5005") {
-                    // 1. Сборка БЕЗ кэша: каждый раз заново, никаких промежуточных слоев
-                    sh "docker build --no-cache --tag api_tests:1.1 ."
+                // Определяем полное имя образа - localhost:5005/api_tests:1.1
+                def registryUrl = "localhost:5005"
+                def imageName = "api_tests"
+                def fullImageTag = "${registryUrl}/${imageName}:1.1"
 
-                    // 2. Пушим свежий образ в локальный registry
-                    sh "docker push api_tests:1.1"
+                docker.withRegistry("http://${registryUrl}") {
+                    // Собираем с полным тегом
+                    sh "docker build --no-cache --tag ${fullImageTag} ."
 
-                    // 3. Удаляем "бесхозные" образы (те самые <none>, которые остались от прошлой сборки)
-                    // Это НЕ удалит api_tests:1.1 и другие именованные образы
+                    // Пушим именно этот полный тег
+                    sh "docker push ${fullImageTag}"
+
+                    // Теперь prune удалит только мусор, а твой образ останется
                     sh "docker image prune -f"
-
-                    // 4. Удаляем кэш сборки (Build Cache), который занимал у тебя ~20 ГБ
                     sh "docker builder prune -f"
                 }
             }

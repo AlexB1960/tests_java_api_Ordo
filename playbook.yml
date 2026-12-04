@@ -21,7 +21,7 @@
       ignore_errors: true
       community.docker.docker_container:
         name: "api_tests-{{ profile }}"
-        image: "api_tests:1.1"
+        image: "localhost:5005/api_tests:1.1"
         state: started
         auto_remove: true      # <-- контейнер удалится сразу после завершения тестов
         network_mode: host
