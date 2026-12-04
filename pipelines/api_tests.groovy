@@ -54,10 +54,10 @@ timeout(240) {
                         )
                     }
 
-                    stage("Send notification") {
+                    stage("Send notification") {  //${currentBuild.description}
                         def summary = junit testResults: "**/surefire-reports/*.xml"
                         def statusIcon = (summary.failCount == 0) ? '✅ SUCCESS (ТЕСТЫ ПРОШЛИ)' : '❌ FAILURE (ТЕСТЫ УПАЛИ)'
-                        String message = """${currentBuild.description}
+                        String message = """
                                            |**$statusIcon — ${env.JOB_NAME} #${env.BUILD_NUMBER}**
                                            |📊 Статистика: Тесты=${summary.totalCount} Прошли=${summary.passCount} Упали=${summary.failCount} Пропущены=${summary.skipCount}
                                            |📦 Можно открыть по ссылке [Allure-отчет](${env.BUILD_URL}allure) с тестами."""
