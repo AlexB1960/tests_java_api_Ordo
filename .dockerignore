@@ -5,6 +5,6 @@ target/
 *.tar
 #src/main/resources/
 
-#*.groovy
-#*.yml
+*.groovy
+*.yml
 wiremock/
