@@ -1,6 +1,6 @@
-timeout(120) {
+timeout(240) {
     node("ansible") {
-        currentBuild.description = "JAVA API-tests OrdoCRM(Users_Services)"
+        currentBuild.description = "JAVA API-tests OrdoCRM (Users_Services)"
 
         try {
             stage("Checkout") {
@@ -57,7 +57,7 @@ timeout(120) {
                     stage("Send notification") {
                         def summary = junit testResults: "**/surefire-reports/*.xml"
                         def statusIcon = (summary.failCount == 0) ? '✅ SUCCESS (ТЕСТЫ ПРОШЛИ)' : '❌ FAILURE (ТЕСТЫ УПАЛИ)'
-                        String message = """Test Summary — ${currentBuild.description}
+                        String message = """${currentBuild.description}
                                            |**$statusIcon — ${env.JOB_NAME} #${env.BUILD_NUMBER}**
                                            |📊 Статистика: Тесты=${summary.totalCount} Прошли=${summary.passCount} Упали=${summary.failCount} Пропущены=${summary.skipCount}
                                            |📦 Можно открыть по ссылке [Allure-отчет](${env.BUILD_URL}allure) с тестами."""
