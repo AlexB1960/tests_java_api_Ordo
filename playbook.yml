@@ -10,7 +10,7 @@
     - name: Ensure Allure results directory exists
       ansible.builtin.file:
         path: "{{ pwd_result.stdout }}/allure-results"
-        state: directory #убеждаемся, что папка есть
+        state: directory
 
     - name: Ensure JUnit results directory exists
       ansible.builtin.file:

@@ -20,7 +20,7 @@ timeout(120) {
                     // Пушим именно этот полный тег
                     sh "docker push ${fullImageTag}"
 
-                    // Теперь prune удалит только мусор, а твой образ останется
+                    // Теперь prune удалит только мусор, а созданный образ останется
                     sh "docker image prune -f"
                     sh "docker builder prune -f"
                 }
@@ -57,10 +57,10 @@ timeout(120) {
                     stage("Send notification") {
                         def summary = junit testResults: "**/surefire-reports/*.xml"
                         def statusIcon = (summary.failCount == 0) ? '✅ SUCCESS (ТЕСТЫ ПРОШЛИ)' : '❌ FAILURE (ТЕСТЫ УПАЛИ)'
-                        String message = """Test Summary - ${currentBuild.description}
+                        String message = """Test Summary — ${currentBuild.description}
                                            |**$statusIcon — ${env.JOB_NAME} #${env.BUILD_NUMBER}**
                                            |📊 Статистика: Тесты=${summary.totalCount} Прошли=${summary.passCount} Упали=${summary.failCount} Пропущены=${summary.skipCount}
-                                           |📦 Allure-отчет: ${env.BUILD_URL}allure"""
+                                           |📦 Можно открыть по ссылке [Allure-отчет](${env.BUILD_URL}allure) с тестами."""
                                 .stripMargin()
 
                         withCredentials([string(credentialsId: "mattermost-webhook", variable: "WEBHOOK")]) {
