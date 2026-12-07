@@ -8,13 +8,13 @@ timeout(240) {
             }
 
             def profile = "users"   // ← единственное место, где задаётся значение
-            env.PROFILE = profile          // теперь это переменная окружения агента
+            //env.PROFILE = profile          // теперь это переменная окружения агента
 
             stage("Build and Clean Docker Image") {
                 // Определяем полное имя образа - localhost:5005/api_tests:users   1.1
                 def registryUrl = "localhost:5005"
                 def imageName = "api_tests"
-                def fullImageTag = "${registryUrl}/${imageName}:${env.PROFILE}"  //1.1
+                def fullImageTag = "${registryUrl}/${imageName}:$profile"  //1.1  ${env.PROFILE}
 
                 docker.withRegistry("http://${registryUrl}") {
                     // Собираем с полным тегом
@@ -29,7 +29,7 @@ timeout(240) {
                 }
             }
 
-            dir("api") {
+            dir("$profile") {
                 try {
                     stage("Checkout API Project") {
                         checkout scm
@@ -40,7 +40,7 @@ timeout(240) {
                         ansiblePlaybook playbook: "playbook.yml",
                                 extraVars: [
                                         branch : "main",
-                                        profile: "${env.PROFILE}"
+                                        profile: "$profile" //${env.PROFILE}
                                 ]
                     }
 
