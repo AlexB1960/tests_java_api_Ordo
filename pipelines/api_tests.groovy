@@ -8,10 +8,10 @@ timeout(240) {
             }
 
             stage("Build and Clean Docker Image") {
-                // Определяем полное имя образа - localhost:5005/api_tests:1.1
+                // Определяем полное имя образа - localhost:5005/api_tests:users   1.1
                 def registryUrl = "localhost:5005"
                 def imageName = "api_tests"
-                def fullImageTag = "${registryUrl}/${imageName}:1.1"
+                def fullImageTag = "${registryUrl}/${imageName}:${env.PROFILE}"  //1.1
 
                 docker.withRegistry("http://${registryUrl}") {
                     // Собираем с полным тегом
@@ -37,7 +37,7 @@ timeout(240) {
                         ansiblePlaybook playbook: "playbook.yml",
                                 extraVars: [
                                         branch : "main",
-                                        profile: "api"
+                                        profile: "${env.PROFILE}"
                                 ]
                     }
 
