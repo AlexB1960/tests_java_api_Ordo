@@ -22,7 +22,7 @@
     # "Cannot retrieve result as auto_remove is enabled".
     # Это ожидаемое поведение: тесты успевают записать отчёты в bind-папки, а контейнер исчезает.
     # ignore_errors: true здесь нужен, чтобы пайплайн не падал из-за этой технической ошибки.
-    - name: Run tests (Do not mind ERROR-Cannot retrieve result as auto_remove is enabled)
+    - name: Run tests (Do not mind ERROR - Cannot retrieve result as auto_remove is enabled)
       ignore_errors: true
       community.docker.docker_container:
         name: "api_tests-{{ profile }}"

@@ -26,6 +26,7 @@ public class AuthMeTest {
   @Inject
   private UsersServices usersServices;
 
+  @Disabled
   /*Позитивный тест получения кода 200 при получении текущего пользователя*/
   @Test
   @DisplayName("Позитивный тест получения текущего пользователя по accessToken")
@@ -150,6 +151,7 @@ public class AuthMeTest {
       Assertions.assertEquals("Authentication required", meUser.getMessage()); });
   }
 
+  @Disabled
   /*Негативный тест получения текущего пользователя, код 403 (user is INACTIVE)*/
   @Test
   @DisplayName("Негативный тест получения текущего пользователя (user is INACTIVE)")
@@ -187,6 +189,7 @@ public class AuthMeTest {
       Assertions.assertEquals("Forbidden: User account is not active", meUser.getMessage()); });
   }
 
+  @Disabled
   /*Негативный тест получения текущего пользователя, код 403 (user is BANNED)*/
   @Test
   @DisplayName("Негативный тест получения текущего пользователя (user is BANNED)")

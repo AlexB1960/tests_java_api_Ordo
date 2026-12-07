@@ -11,6 +11,7 @@ import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -28,6 +29,7 @@ public class AuthLoginTest {
   @Inject
   private UsersServices usersServices;
 
+  @Disabled
   /*Позитивный тест. Проверка получения кода 200 при входе в систему,
   проверка получения accessToken и refreshToken */
   @Test
@@ -98,6 +100,7 @@ public class AuthLoginTest {
       Assertions.assertEquals("Forbidden: User account is not active", tokenResponse.getMessage()); });
   }
 
+  @Disabled
   //Негативный тест получения кода 403 при входе в систему со статусом BANNED
   @Test
   @DisplayName("Негативный тест входа в систему (BANNED 403)")

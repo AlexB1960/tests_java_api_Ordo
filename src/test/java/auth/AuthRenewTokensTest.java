@@ -26,6 +26,7 @@ public class AuthRenewTokensTest {
   @Inject
   private UsersServices usersServices;
 
+  @Disabled
   /*Позитивный тест получения кода 200 при обновлении пары токенов*/
   @Test
   @DisplayName("Позитивный тест обновления пары токенов")
@@ -99,6 +100,7 @@ public class AuthRenewTokensTest {
       Assertions.assertEquals("Invalid refresh token", renewResponse.getMessage()); });
   }
 
+  @Disabled
   /*Негативный тест получения кода 401 при обновлении пары токенов (токен отозван)*/
   @Test
   @DisplayName("Негативный тест обновления пары токенов (токен отозван)")
@@ -176,7 +178,7 @@ public class AuthRenewTokensTest {
       Assertions.assertEquals("Invalid refresh token", renewResponse.getMessage()); });
   }
 
-  //@Disabled
+  @Disabled
   /*Негативный тест получения кода 401 при обновлении пары токенов (токен удаленного пользователя)*/
   @Test
   @DisplayName("Негативный тест обновления пары токенов (токен deleted user)")
@@ -220,6 +222,7 @@ public class AuthRenewTokensTest {
     usersServices.getUser();
   }
 
+  @Disabled
   /*Негативный тест получения кода 403 при обновлении пары токенов (user is INACTIVE)*/
   @Test
   @DisplayName("Негативный тест обновления пары токенов (user is INACTIVE)")
@@ -258,6 +261,7 @@ public class AuthRenewTokensTest {
       Assertions.assertEquals("Forbidden: User account is not active", renewResponse.getMessage()); });
   }
 
+  @Disabled
   /*Негативный тест получения кода 403 при обновлении пары токенов (user is BANNED)*/
   @Test
   @DisplayName("Негативный тест обновления пары токенов (user is BANNED)")

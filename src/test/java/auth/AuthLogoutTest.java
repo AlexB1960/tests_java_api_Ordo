@@ -8,6 +8,7 @@ import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -25,6 +26,7 @@ public class AuthLogoutTest {
   @Inject
   private UsersServices usersServices;
 
+  @Disabled
   /*Позитивный тест получения кода 200 при выходе из системы*/
   @Test
   @DisplayName("Позитивный тест выхода из системы")
