@@ -7,6 +7,9 @@ timeout(240) {
                 checkout scm
             }
 
+            def profile = "users"   // ← единственное место, где задаётся значение
+            env.PROFILE = profile          // теперь это переменная окружения агента
+
             stage("Build and Clean Docker Image") {
                 // Определяем полное имя образа - localhost:5005/api_tests:users   1.1
                 def registryUrl = "localhost:5005"
